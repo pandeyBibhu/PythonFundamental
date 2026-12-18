@@ -1,8 +1,11 @@
 import pytest
+
+# scope="function" runs the fixture for each test function (the default scope).
 @pytest.fixture(scope="function")
 def prework():
     print("This is scope function ")
 
+# scope="module" runs once for all tests in this Python module.
 @pytest.fixture(scope="module")
 def preWorkWithScopeModule():
     print("This is scope module")
