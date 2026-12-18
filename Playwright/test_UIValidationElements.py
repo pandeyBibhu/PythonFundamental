@@ -20,6 +20,7 @@ def test_ValidateTheCartHaveThreeItems(page:Page):
     page.get_by_role("link",name="terms")
     page.get_by_role("button",name="Sign In").click()
 
+    # filter(has_text=...) narrows a locator to matching elements.
     iphone=page.locator("app-card").filter(has_text="iphone X");
     iphone.get_by_role("button").click(); 
 
@@ -32,5 +33,6 @@ def test_ValidateTheCartHaveThreeItems(page:Page):
     checkout=page.get_by_text("Checkout");
     checkout.click();
 
+    # to_have_count() waits until the number of matching locators equals 3.
     expect(page.locator(".media .media-body")).to_have_count(3);
 

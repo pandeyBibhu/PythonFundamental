@@ -11,9 +11,11 @@ class ApiUtils:
             "userEmail": "bibhupandey763@gmail.com",
             "userPassword": "J2k5yrscs@12",
         }
+        # request.new_context() creates an APIRequestContext for HTTP calls.
         api_request_context = playwright.request.new_context(
             base_url="https://rahulshettyacademy.com/"
         )
+        # post() sends an HTTP POST with JSON/data and optional headers.
         response = api_request_context.post(
             "/api/ecom/auth/login",
             data=payload,
@@ -29,6 +31,8 @@ class ApiUtils:
         api_request_context = playwright.request.new_context(
             base_url="https://rahulshettyacademy.com/"
         )
+        # Authorization and Content-Type are sent as HTTP headers.
+        # response.ok is true for successful HTTP status codes.
         response = api_request_context.post(
             "/api/ecom/order/create-order",
             headers={

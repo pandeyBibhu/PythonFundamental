@@ -3,11 +3,11 @@ import time;
 
 
 def test_PlaywrightBasicc(playwright:Playwright):
-    # browser=playwright.chromium.launch();#this will run code in headless mode by default
-    browser=playwright.firefox.launch(headless=False)#this will launch in headed mode where user can see the real execution
-    context=browser.new_context();#open new context of browser i.e means a private browser incognito mode
-    page=context.new_page();#will open new page
-    page.goto("https://rahulshettyacademy.com/#/index")
+    # playwright.firefox.launch() starts the Firefox browser engine.
+    browser=playwright.firefox.launch(headless=False)  # Headed browser mode.
+    context=browser.new_context()  # Isolated browser context.
+    page=context.new_page()  # New page/tab.
+    page.goto("https://rahulshettyacademy.com/#/index")  # Navigation method.
 
 def test_SecondTest(page:Page):
     page.goto("https://rahulshettyacademy.com/#/index");

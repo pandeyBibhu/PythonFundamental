@@ -11,10 +11,12 @@ def test_PlaywrightBasicc(playwright:Playwright):
 
 def test_ValidateChildWindowItems(page:Page):
     page.goto("https://rahulshettyacademy.com/loginpagePractise/")
+    # expect_popup() captures a new browser tab/window opened by the action.
     with page.expect_popup() as childWindow:
         linkPageLocator=page.locator(".blinkingText").filter(has_text="Free Access to InterviewQues/ResumeAssistance/Material");
         linkPageLocator.click();
         childPage=childWindow.value;
+        # inner_text() reads rendered text from the popup page.
         text=childPage.locator('.red').inner_text();
         print("\n",text,"\n");
         words=text.split("at");
